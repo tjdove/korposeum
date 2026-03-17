@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corposium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0e0f0c;
+      color: #eceae6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Big Shoulders Display', 'Arial Black', Impact, sans-serif;
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #corp-title {
+      font-size: clamp(48px, 10vw, 96px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #eceae6;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      white-space: nowrap;
+    }
+
+    #corp-locale {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-size: clamp(11px, 1.4vw, 14px);
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #5a5c54;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div id="corp-title">CORPOSIUM</div>
+    <div id="corp-locale"></div>
+  </div>
+
+  <script>
+    const variants = [
+      { name: 'CORPOSIUM',   locale: '' },
+      { name: 'CORPOSEUM',   locale: 'Latin / Roman' },
+      { name: 'KORPØSIUM',   locale: 'Scandinavian' },
+      { name: 'KORPOZYUM',   locale: 'Turkish' },
+      { name: 'KORPOSIJUM',  locale: 'South Slavic' },
+      { name: 'CORPŌSEUM',   locale: 'Classical' },
+      { name: 'CORPÔSIÈME',  locale: 'French' },
+      { name: 'KÓRPOSION',   locale: 'Greek' },
+      { name: 'COERPOSIUM',  locale: 'Middle English' },
+      { name: 'CORPAUSEUM',  locale: 'Archaic' },
+    ];
+
+    const title  = document.getElementById('corp-title');
+    const locale = document.getElementById('corp-locale');
+
+    const FADE_MS  = 600;
+    const HOLD_MS  = 2200;
+
+    let i = 0;
+
+    function show() {
+      title.textContent  = variants[i].name;
+      locale.textContent = variants[i].locale;
+      title.style.opacity  = '1';
+      locale.style.opacity = variants[i].locale ? '1' : '0';
+
+      setTimeout(hide, HOLD_MS);
+    }
+
+    function hide() {
+      title.style.opacity  = '0';
+      locale.style.opacity = '0';
+
+      setTimeout(() => {
+        i = (i + 1) % variants.length;
+        show();
+      }, FADE_MS);
+    }
+
+    // Kick off
+    show();
+  </script>
+</body>
+</html>
